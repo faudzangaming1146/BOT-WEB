@@ -24,7 +24,7 @@ async function sendText(to, body) {
       text: { body: body.slice(0, 4000) },
     }),
   });
-  if (!r.ok) console.error('Gagal kirim:', await r.text());
+    console.log('KIRIM STATUS:', r.status, (await r.text()).slice(0, 300));
 }
 
 async function gemini(prompt) {
@@ -97,6 +97,7 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     // Di Vercel, proses harus selesai SEBELUM membalas,
     // karena fungsi dihentikan setelah respons dikirim.
+        console.log('WEBHOOK MASUK:', JSON.stringify(req.body).slice(0, 800));
     const msgs = req.body?.entry?.[0]?.changes?.[0]?.value?.messages;
     if (msgs?.length) await Promise.all(msgs.map(handle));
     return res.status(200).send('OK');
